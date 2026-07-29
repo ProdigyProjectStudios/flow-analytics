@@ -1,0 +1,655 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 1rem;
+  /* Dark theme by default - Premium Analytics Dashboard */
+  --background: oklch(0.08 0.01 250);
+  --foreground: oklch(0.98 0.01 250);
+  --card: oklch(0.12 0.015 250 / 0.5);
+  --card-foreground: oklch(0.98 0.01 250);
+  --popover: oklch(0.15 0.015 250 / 0.95);
+  --popover-foreground: oklch(0.98 0.01 250);
+  --primary: oklch(0.7 0.15 270);
+  --primary-foreground: oklch(0.98 0.01 250);
+  --secondary: oklch(0.15 0.02 250 / 0.7);
+  --secondary-foreground: oklch(0.98 0.01 250);
+  --muted: oklch(0.18 0.02 250 / 0.6);
+  --muted-foreground: oklch(0.65 0.02 250);
+  --accent: oklch(0.6 0.2 200);
+  --accent-foreground: oklch(0.98 0.01 250);
+  --destructive: oklch(0.6 0.25 15);
+  --border: oklch(0.25 0.03 250 / 0.3);
+  --input: oklch(0.18 0.02 250 / 0.4);
+  --ring: oklch(0.7 0.15 270 / 0.8);
+  --chart-1: oklch(0.7 0.15 270);
+  --chart-2: oklch(0.65 0.18 200);
+  --chart-3: oklch(0.6 0.2 180);
+  --chart-4: oklch(0.7 0.16 300);
+  --chart-5: oklch(0.65 0.15 330);
+  --sidebar: oklch(0.1 0.015 250 / 0.8);
+  --sidebar-foreground: oklch(0.98 0.01 250);
+  --sidebar-primary: oklch(0.7 0.15 270);
+  --sidebar-primary-foreground: oklch(0.98 0.01 250);
+  --sidebar-accent: oklch(0.15 0.02 250 / 0.7);
+  --sidebar-accent-foreground: oklch(0.98 0.01 250);
+  --sidebar-border: oklch(0.25 0.03 250 / 0.3);
+  --sidebar-ring: oklch(0.7 0.15 270 / 0.8);
+  /* Subtle gradient colors */
+  --gradient-primary: linear-gradient(135deg, oklch(0.45 0.08 270) 0%, oklch(0.4 0.1 200) 100%);
+  --gradient-secondary: linear-gradient(135deg, oklch(0.4 0.1 180) 0%, oklch(0.42 0.08 330) 100%);
+  --gradient-accent: linear-gradient(135deg, oklch(0.42 0.09 200) 0%, oklch(0.4 0.1 180) 100%);
+  --glass-bg: oklch(0.15 0.02 250 / 0.25);
+  --glass-border: oklch(0.3 0.04 250 / 0.3);
+  --glow-primary: 0 0 8px oklch(0.45 0.08 270 / 0.15);
+  --glow-secondary: 0 0 6px oklch(0.4 0.1 200 / 0.12);
+}
+
+.dark {
+  /* Already dark theme by default */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Enable hardware acceleration for smooth scrolling */
+    -webkit-overflow-scrolling: touch;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+    /* Optimize rendering performance */
+    image-rendering: optimizeSpeed;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: optimize-contrast;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background-image: var(--gradient-background);
+    /* Optimize text rendering */
+    text-rendering: optimizeSpeed;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Enable hardware acceleration */
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+    /* Remove position relative to avoid fixed positioning conflicts */
+    overflow-x: hidden;
+    min-height: 100vh;
+    /* Force compositing layer */
+    will-change: transform;
+  }
+
+  /* Performance optimizations for smooth animations */
+  * {
+    box-sizing: border-box;
+  }
+
+  
+
+  /* Smooth scrolling for all elements */
+  * {
+    scroll-behavior: smooth;
+  }
+}
+
+
+
+/* Glass morphism effects with better performance */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 16px oklch(0 0 0 / 0.08);
+  margin-bottom: 1rem;
+  /* Performance optimizations */
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.glass-strong {
+  background: oklch(0.18 0.025 250 / 0.35);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid oklch(0.32 0.05 250 / 0.35);
+  box-shadow: 0 6px 24px oklch(0 0 0 / 0.12);
+  margin-bottom: 1.5rem;
+  /* Performance optimizations */
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  /* Optimize animations */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Optimized glow effects */
+.glow {
+  box-shadow: var(--glow-primary);
+  transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glow-purple {
+  box-shadow: 0 0 6px oklch(0.45 0.08 270 / 0.2);
+  transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 6px oklch(0.4 0.1 200 / 0.2);
+  transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Optimized text gradients */
+.text-gradient {
+  background: linear-gradient(135deg, oklch(0.85 0.05 270) 0%, oklch(0.8 0.08 200) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  /* Optimize performance */
+  will-change: background;
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/30 backdrop-blur-xl border border-border/50;
+  }
+  .glass-strong {
+    @apply bg-card/60 backdrop-blur-2xl border border-border/70;
+  }
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .floating {
+    box-shadow: 0 25px 50px -12px oklch(0 0 0 / 0.25), 0 0 0 1px oklch(0.25 0.03 250 / 0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .floating:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 32px 64px -12px oklch(0 0 0 / 0.35), 0 0 0 1px oklch(0.25 0.03 250 / 0.08);
+  }
+  .glow {
+    box-shadow: 0 0 20px oklch(0.7 0.15 270 / 0.3), 0 0 60px oklch(0.7 0.15 270 / 0.1);
+  }
+  .glow-cyan {
+    box-shadow: 0 0 20px oklch(0.65 0.18 200 / 0.3), 0 0 60px oklch(0.65 0.18 200 / 0.1);
+  }
+  .glow-purple {
+    box-shadow: 0 0 20px oklch(0.7 0.16 300 / 0.3), 0 0 60px oklch(0.7 0.16 300 / 0.1);
+  }
+  .particle-bg {
+    background-image: radial-gradient(circle at 25% 25%, oklch(0.7 0.15 270 / 0.1) 0%, transparent 50%),
+                      radial-gradient(circle at 75% 75%, oklch(0.65 0.18 200 / 0.1) 0%, transparent 50%),
+                      radial-gradient(circle at 50% 100%, oklch(0.7 0.16 300 / 0.05) 0%, transparent 50%);
+  }
+}
+
+/* Chart responsiveness with better performance */
+.recharts-responsive-container {
+  width: 100% !important;
+  height: 100% !important;
+  /* Enable hardware acceleration */
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.recharts-surface {
+  overflow: visible !important;
+  max-width: 100% !important;
+  /* Hardware acceleration */
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Mobile optimizations with better performance */
+@media (max-width: 768px) {
+  /* Reset any conflicting margins and ensure proper spacing */
+  .glass-strong {
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    padding: 0.75rem !important;
+    margin-bottom: 0 !important;
+    /* Better mobile performance */
+    transform: translateZ(0);
+    will-change: transform;
+  }
+
+  /* Fix chart container sizing */
+  .recharts-responsive-container {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 140px !important;
+    /* Optimize for mobile */
+    transform: translateZ(0);
+    will-change: transform;
+  }
+
+  /* Ensure charts don't overflow */
+  .recharts-surface {
+    overflow: visible !important;
+    max-width: 100% !important;
+    transform: translateZ(0);
+  }
+
+  /* Fix spacing issues */
+  .space-y-4 > * + * {
+    margin-top: 1rem !important;
+  }
+
+  .space-y-3 > * + * {
+    margin-top: 0.75rem !important;
+  }
+
+  .space-y-6 > * + * {
+    margin-top: 1rem !important;
+  }
+
+  /* Grid optimizations for mobile */
+  .grid {
+    gap: 0.75rem !important;
+  }
+
+  /* Text size adjustments */
+  .text-gradient {
+    font-size: 1.25rem !important;
+    line-height: 1.75rem !important;
+  }
+
+  /* Optimize tooltip positioning on mobile */
+  .recharts-tooltip-wrapper {
+    pointer-events: none !important;
+    z-index: 1000 !important;
+    transform: translateZ(0);
+  }
+
+  /* Better mobile padding */
+  .p-3 {
+    padding: 0.75rem !important;
+  }
+
+  .p-4 {
+    padding: 0.75rem !important;
+  }
+
+  .p-6 {
+    padding: 1rem !important;
+  }
+
+  /* Mobile text centering for AI sections */
+  .ai-section h1,
+  .ai-section h2,
+  .ai-section p {
+    text-align: center !important;
+  }
+
+  
+
+  /* Fix any overflow issues */
+  .overflow-x-auto {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  /* Ensure proper text wrapping */
+  .text-xs, .text-sm {
+    word-break: break-word !important;
+  }
+
+  /* Smooth animations on mobile */
+  * {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  /* Reduce motion for battery optimization */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Extra small mobile devices */
+@media (max-width: 480px) {
+  .glass-strong {
+    padding: 0.5rem !important;
+    margin-bottom: 0 !important;
+  }
+
+  .space-y-4 > * + * {
+    margin-top: 0.75rem !important;
+  }
+
+  .text-gradient {
+    font-size: 1.125rem !important;
+    line-height: 1.5rem !important;
+  }
+
+  /* Smaller chart heights on very small screens */
+  .recharts-responsive-container {
+    min-height: 120px !important;
+  }
+}
+
+
+
+/* Performance optimizations for animations */
+.will-change-transform {
+  will-change: transform;
+}
+
+/* Force GPU acceleration for all animated elements */
+.transform-gpu {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+  will-change: transform;
+}
+
+/* Optimize for 120fps animations on capable devices */
+@media (min-width: 768px) and (min-resolution: 120dpi) {
+  .glass-strong:hover {
+    transform: translateY(-1px) translateZ(0);
+    transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* Standard 60fps for other devices */
+@media (min-width: 768px) and (max-resolution: 119dpi) {
+  .glass-strong:hover {
+    transform: translateY(-1px) translateZ(0);
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* GPU acceleration for better performance */
+.gpu-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Smooth dropdown animations */
+select, .dropdown-menu {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity;
+}
+
+/* Optimized focus states */
+*:focus {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  transition: outline 0.15s ease;
+}
+
+/* Better button interactions */
+button, .button {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+button:active, .button:active {
+  transform: scale(0.98) translateZ(0);
+}
+
+/* Optimize loading states */
+.loading-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  animation: shimmer 1.5s infinite;
+  will-change: transform;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Animations with hardware acceleration */
+.floating {
+  /* Removed sliding animation */
+}
+
+/* Performance optimizations */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth scrolling with reduced motion support */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Hardware acceleration for animated elements */
+.glow,
+.glass,
+.glass-strong,
+.text-gradient,
+[data-motion] {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Performance-first animation utilities */
+.animate-fast {
+  animation-duration: 0.15s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.animate-smooth {
+  animation-duration: 0.3s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Optimize for 60fps */
+@media screen and (min-width: 768px) {
+  .floating {
+    animation-duration: 8s;
+  }
+}
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Mobile viewport fixes */
+@supports (height: 100dvh) {
+  .h-screen {
+    height: 100dvh;
+  }
+}
+
+/* Safe area support for mobile browsers */
+.safe-area-padding-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Custom utilities */
+.text-gradient {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Premium font with optimized rendering */
+.premium-font {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'kern' 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Optimized glow effects */
+.glow-blue {
+  text-shadow: 
+    0 0 10px rgba(59, 130, 246, 0.3),
+    0 0 20px rgba(59, 130, 246, 0.2),
+    0 0 30px rgba(59, 130, 246, 0.1);
+  will-change: text-shadow;
+}
+
+.glow-purple {
+  text-shadow: 
+    0 0 10px rgba(147, 51, 234, 0.3),
+    0 0 20px rgba(147, 51, 234, 0.2),
+    0 0 30px rgba(147, 51, 234, 0.1);
+  will-change: text-shadow;
+}
+
+/* Optimized glass effect */
+.glass {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  will-change: backdrop-filter;
+  transform: translateZ(0);
+}
+
+/* Particle background optimization */
+.particle-bg {
+  position: relative;
+  overflow: hidden;
+  will-change: auto;
+}
+
+/* Smooth transitions for all interactive elements */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity;
+}
+
+/* Auto-hiding scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0);
+  border-radius: 3px;
+  transition: background 0.4s ease;
+}
+
+.is-scrolling ::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.4);
+}
+
+.is-scrolling ::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.7);
+}
+
+html {
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.4s ease;
+}
+
+html.is-scrolling {
+  scrollbar-color: rgba(99, 102, 241, 0.4) transparent;
+}
+
+/* Loading optimization */
+.loading-spinner {
+  animation: spin 1s linear infinite;
+  will-change: transform;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Disable cursor blink animation on desktop */
+@media (min-width: 768px) {
+  .animate-caret-blink {
+    animation: none !important;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
