@@ -1,6 +1,6 @@
 # Flow Analytics
 
-**A production-grade SaaS analytics platform for digital agencies — featuring a hardened server-side AI proxy, dual-environment data layer, and a four-tier subscription model with runtime feature gating.**
+**A production-oriented SaaS analytics platform for digital agencies — featuring a hardened server-side AI proxy, dual-environment data layer, and a four-tier subscription model with runtime feature gating.**
 
 ---
 
@@ -74,7 +74,7 @@ Hybrid auth: `MemoryAuthContext` provides session-based in-memory auth (demo/dev
 | Supabase | Configured (client present) | Database + auth |
 | Stripe | Configured (client present) | Subscription checkout |
 
-> **Note on Stripe price IDs:** The plan definitions in `src/lib/stripe.ts` use placeholder price IDs (e.g. `price_pro_monthly`). Live checkout requires replacing these with real Supabase Price IDs from your Stripe dashboard. The UI, plan-limit enforcement, and subscription context all work without them.
+> **Note on Stripe price IDs:** The plan definitions in `src/lib/stripe.ts` use placeholder price IDs (e.g. `price_pro_monthly`). Live checkout requires replacing these with real Stripe Price IDs from your Stripe dashboard. The UI, plan-limit enforcement, and subscription context all work without them.
 
 The Integrations page supports additional provider connections (Google Analytics, Facebook Ads, etc.) with connection state management; data from those providers is currently simulated.
 
@@ -117,19 +117,24 @@ Vite builds the frontend to `dist/`. The Express server serves `dist/index.html`
 
 ## Screenshots
 
-![Flow Analytics — landing page and hero](docs/screenshots/landing.png)
+![Flow Analytics landing page](docs/screenshots/landing.png)
+
 *Landing page — AI-powered analytics platform overview and CTA*
 
-![Flow Analytics — main dashboard](docs/screenshots/dashboard.png)
+![Analytics dashboard](docs/screenshots/dashboard.png)
+
 *Dashboard — real-time client KPIs, revenue trend, and traffic sources*
 
-![Flow Analytics — AI analytics](docs/screenshots/ai-analytics.png)
+![AI-powered analytics](docs/screenshots/ai-analytics.png)
+
 *AI Analytics — automated insight cards, predictive models, and advanced segments*
 
-![Flow Analytics — ROI calculator](docs/screenshots/roi-calculator.png)
+![ROI calculator](docs/screenshots/roi-calculator.png)
+
 *ROI Calculator — interactive payback-period modelling and annual savings projection*
 
-![Flow Analytics — integrations](docs/screenshots/integrations.png)
+![Data integrations](docs/screenshots/integrations.png)
+
 *Integrations — connect Google Analytics, Facebook Ads, Stripe, LinkedIn Ads, and more*
 
 ---
@@ -210,10 +215,7 @@ flow-analytics/
 │   └── hooks/             # Custom React hooks
 ├── docs/
 │   ├── architecture.md    # Full architecture reference with Mermaid diagram
-│   └── screenshots/       # App screenshots (add manually; see README)
-├── .github/
-│   └── workflows/
-│       └── ci.yml         # CI: install, typecheck, build
+│   └── screenshots/       # App screenshots
 ├── public/                # Static assets
 ├── .env.example           # Environment variable template
 ├── vite.config.ts         # Vite + Tailwind configuration
@@ -248,4 +250,4 @@ Portfolio: [https://digitalprodigy.dev](https://digitalprodigy.dev)
 
 ## Usage
 
-This repository is published as a portfolio project demonstrating production-grade SaaS architecture patterns. You are welcome to study and reference the code. Please do not deploy it commercially or republish it as your own work without permission.
+This repository is published as a portfolio project demonstrating production-oriented SaaS architecture patterns. You are welcome to study and reference the code. Please do not deploy it commercially or republish it as your own work without permission.
