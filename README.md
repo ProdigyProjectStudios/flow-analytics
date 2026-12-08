@@ -2,6 +2,10 @@
 
 **A production-oriented SaaS analytics platform for digital agencies — featuring a hardened server-side AI proxy, dual-environment data layer, and a four-tier subscription model with runtime feature gating.**
 
+[Live demo](https://flow-analytics.replit.app/) · [Architecture](docs/architecture.md) · [AI server](server/aiHandler.ts) · [Data migration](supabase/migrations/20240101000000_initial_schema.sql) · [Screenshots](#screenshots) · [Local development](#local-development)
+
+> **Scope of the demonstration:** Dashboard and integration views can use simulated or fallback data. The AI chat handler includes a fixed demonstration dashboard context, and model-generated insights require human review. Demo authentication and client-side plan gates are not substitutes for server-side authorization. See [architecture](docs/architecture.md) for the existing implementation details and checkout limitations.
+
 ---
 
 ## Overview
@@ -26,7 +30,7 @@ Demo credentials are available at `/demo-credentials` inside the app.
 
 ## Key Features
 
-- **AI Chat Assistant** — Server-side Claude (Anthropic) proxy; users query their dashboards in natural language and receive structured, data-grounded responses.
+- **AI Chat Assistant** — Server-side Claude (Anthropic) proxy; users ask analytics questions in natural language; the chat handler includes a fixed demonstration dashboard context.
 - **Automated Dashboard Insights** — AI-generated insight cards that flag anomalies, trends, and opportunities without manual prompting.
 - **Executive Report Summaries** — One-click AI narrative generation over selected analytics periods.
 - **Multi-Tier Subscription System** — Four plans (Starter → Pro → Enterprise → Agency Plus) with per-plan feature gating, API call limits, and seat caps enforced at the context layer.
@@ -63,7 +67,7 @@ Hybrid auth: `MemoryAuthContext` provides session-based in-memory auth (demo/dev
 ### AI / Automation
 `server/aiHandler.ts` is the core AI orchestration layer. It:
 - Proxies all LLM calls to Anthropic Claude server-side — the API key never reaches the browser.
-- Implements request body-size capping, output token clamping, and opaque error messages to prevent prompt injection and token exhaustion.
+- Implements request body-size capping, output token clamping, and opaque error messages. These controls bound portions of requests and responses; they do not prevent prompt injection or replace authentication and rate limiting.
 - Exposes three endpoints: `/api/chat` (interactive assistant), `/api/insights` (dashboard insight generation), `/api/summary` (report narrative generation).
 - A `/api/ai-status` endpoint reports provider availability without exposing the key.
 
@@ -108,7 +112,7 @@ Vite builds the frontend to `dist/`. The Express server serves `dist/index.html`
 1. **Visitor lands on the marketing site** — views the feature overview, pricing tiers, ROI calculator, and industry-specific landing pages.
 2. **User registers or uses demo credentials** — `MemoryAuthContext` creates a session; subscription tier is loaded into `SubscriptionContext`.
 3. **Dashboard loads** — analytics data is fetched (live Supabase or in-memory fallback); AI insight cards are generated server-side via `/api/insights`.
-4. **User interacts with AI Chat** — messages are sent to `/api/chat`; the server constructs a context-aware prompt, calls Claude, and streams the response back. The API key is never exposed to the client.
+4. **User interacts with AI Chat** — messages are sent to `/api/chat`; the server constructs a context-aware prompt, calls Claude, and returns a JSON response. The API key is never exposed to the client.
 5. **User manages clients** — adds, edits, and filters client accounts; per-client analytics views render from the same data layer.
 6. **Subscription upgrade** — user selects a plan on the Pricing page; Stripe checkout is initiated; plan limits in `SubscriptionContext` update to reflect the new tier, gating features throughout the UI.
 7. **White-label or API marketplace access** — gated behind Enterprise/Agency Plus tiers, enforced by the subscription context.
@@ -207,7 +211,7 @@ flow-analytics/
 │   │   ├── MemoryAuthContext.tsx     # Session auth context
 │   │   └── SubscriptionContext.tsx  # Plan limits + feature gating
 │   ├── lib/
-│   │   ├── aiHandler.ts             # Client-side AI fetch helpers
+│   │   ├── ai.ts                    # Client-side AI fetch helpers
 │   │   ├── memoryDatabase.ts        # In-memory data layer (demo/offline)
 │   │   ├── stripe.ts                # Stripe client + plan definitions
 │   │   ├── supabase.ts              # Supabase client + typed schema
@@ -226,7 +230,7 @@ flow-analytics/
 
 ## Technical Highlights
 
-**Server-side AI proxy with security hardening.** `server/aiHandler.ts` enforces request body-size limits, clamps output tokens, sanitises error messages before returning them to the client, and keeps the Anthropic API key entirely server-side. This prevents token leakage, prompt injection via oversized payloads, and runaway usage costs.
+**Server-side AI proxy with security hardening.** `server/aiHandler.ts` enforces request body-size limits, clamps output tokens, sanitises error messages before returning them to the client, and keeps the Anthropic API key entirely server-side. These measures reduce credential exposure and bound request and response sizes; they do not eliminate prompt injection or guarantee a cap on total usage costs.
 
 **Dual-environment data layer.** The app runs identically with a live Supabase backend or a fully in-memory store. The abstraction allows demo deployments with zero external dependencies while keeping the production data path clean. Supabase's typed schema is generated and committed, so type errors surface at compile time if the schema drifts.
 
